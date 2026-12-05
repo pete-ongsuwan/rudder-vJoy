@@ -29,8 +29,33 @@ return_time = 0.20
 ; How many times per second the buttons are read and the axis is updated.
 loop_hz = 100
 
+[aim]
+; Stick X/Y -> vJoy X/Y with a deadzone and an S-curve (soft center) for precise aiming.
+; In the game, bind aiming to the vJoy axes and remove any binding to the physical stick axes.
+; yes = drive the aim axes, no = rudder only (the other [aim] keys are still required).
+enabled = yes
+; Physical axis numbers on the joystick (Attack 3: X = 1, Y = 2, throttle = 3).
+axis_x = 1
+axis_y = 2
+; vJoy axes to drive: X, Y, Z, Rx, Ry, Rz, Slider or Dial.
+; Must be different from each other and from [vjoy] axis. Enable them in "Configure vJoy".
+vjoy_axis_x = X
+vjoy_axis_y = Y
+; Low-pass filter on the raw stick, in seconds (0..1). Smooths jitter and coarse steps,
+; but adds about this much lag. 0 = off. Above about 0.05, aiming feels sluggish.
+smoothing = 0.02
+; Stick movement near center that is ignored, as a fraction of full travel (0..0.5).
+deadzone = 0.02
+; S-curve strength (0..1). 0 = linear (no change), 1 = softest center.
+; Output = (1 - expo) x stick + expo x stick^3. Full stick still gives full output.
+; Half stick gives: expo 0 -> 50%, 0.3 -> 39%, 0.5 -> 31%, 0.7 -> 24%, 1 -> 13% of full travel.
+expo = 0.5
+; yes = reverse the axis direction.
+invert_x = no
+invert_y = no
+
 [sweep]
-; Used only with "py rudder.py --sweep".
+; Used only with "py rudder.py --sweep [rz|x|y]" (one axis per run; default: rudder axis).
 ; Seconds to wait before the sweep starts (time to click the axis binding field in the game).
 delay = 5
 ; Seconds of automatic left/right axis movement.
